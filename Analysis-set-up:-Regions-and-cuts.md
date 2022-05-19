@@ -46,8 +46,20 @@ region = ["cut_1", "cut_2", "cut_3"]
 # This mask is a 1D array that stores True for an event passing ALL the selections, False otherwise
 mask = selection.all(*region)
 ```
+**An important note:** You can add more cuts to the `PackedSelection` object via `selection.add`, but if they are not referenced in any region definition, they won't be used at all. As an example, we could've done something like this:
 
-With the `mask` array, we can pick events passing the selections and fill histograms:
+```python
+# Let's add a fourth cut
+selection.add("cut_4", ...)
+
+# That cut is not in our region definition
+region = ["cut_1", "cut_2", "cut_3"]
+
+# The 4th cut will be ignored here
+mask = selection.all(*region)
+```
+
+With the `mask` array, we can pick events passing the selections:
 
 ```python
 # Will return a filtered array for mjj, containing only the passing events
