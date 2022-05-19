@@ -1,4 +1,4 @@
-In [PR #42](https://github.com/bu-cms/bucoffea/pull/42)`, a new file merging scheme has been introduced. This page explains how to use it and what the differences are to before.
+In [PR #42](https://github.com/bu-cms/bucoffea/pull/42), a new file merging scheme has been introduced. This page explains how to use it and what the differences are to before.
 
 In the old and new schemes, we assume that all necessary coffea input files are located in one directory `indir`.
 
