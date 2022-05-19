@@ -1,0 +1,62 @@
+Each analysis definition is pretty much constrained the two files. Using the VBF H(inv) as an example, these files are:
+
+- `vbfhinv/definitions.py`: Histogram definitions, analysis regions, and so forth.
+- `vbfhinv/vbfhinvProcessor.py`: Contains the processor class that runs on input data, computes values, cuts and saves output histograms.
+
+More details about the analysis setup is explained below.
+
+### Defining Analysis Cuts
+
+We use a `coffea.processor.PackedSelection` object to keep track of the selections we use. This object stores the name of the cut, and the mask associated with it (that is, an array of `True` and `False` booleans for each event, specifying whether the event passed the cut or not). A given cut can be added to this object using `selection.add()` method, as described below.
+
+Let's say we want to cut on dijet invariant mass, `mjj > 200`. So we compute `mjj` from our dijets, and compute the mask as follows:
+
+```python
+# Here is our PackedSelection object
+selection = processor.PackedSelection()
+
+# See vbfhinvProcessor.py for specifics, this command computes the invariant mass for the two leading jets,
+# and stores them in a 1D array
+mjj = diak4.mass.max()
+
+# Define the mask and add it to the selection object
+selection.add("mjj", mjj > 200)
+```
+
+Note that in the processor files, the cut values (e.g. `200` here) are read from the configuration files, instead of being hard-coded into the script like that.
+
+This is all pretty cool and handy, executing the code above will make `PackedSelection` object remember what our cut is. But how do we actually make use of these cuts and define regions?
+
+### Defining Analysis Regions
+
+A region in each analysis is defined by a list of cuts to be applied (this could be the signal region, or say, dimuon control region). For each region, we get the events passing all the cuts, and save histograms. In order to achieve this in this framework, we define each region by a list of unique cut names. In practice, this is done in the `vbfhinv_regions` function, implemented [here](https://github.com/alpakpinar/bucoffea/blob/master_UL/bucoffea/vbfhinv/definitions.py#L290). We'll give a simpler example below. 
+
+Let's say we add 3 cuts to define a region as such:
+```python
+selection = processor.PackedSelection()
+selection.add("cut_1", ...)
+selection.add("cut_2", ...)
+selection.add("cut_3", ...)
+```
+
+Now, we can construct the region, and get the final mask for events passing the region selection as such:
+
+```python
+region = ["cut_1", "cut_2", "cut_3"]
+# This mask is a 1D array that stores True for an event passing ALL the selections, False otherwise
+mask = selection.all(*region)
+```
+
+With the `mask` array, we can pick events passing the selections and fill histograms:
+
+```python
+# Will return a filtered array for mjj, containing only the passing events
+df["mjj"][mask]
+
+# Let's fill a mjj histogram for the passing events:
+histogram.fill(
+  mjj=df["mjj"][mask],
+  weight=event_weights[mask],
+)
+```
+
