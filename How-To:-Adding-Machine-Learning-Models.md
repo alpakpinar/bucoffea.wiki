@@ -8,7 +8,7 @@ In order to specify a certain model, two things need to be done:
 - The model directory (output of Keras' `save_model`) should be placed under the `bucoffea/models` directory. 
 - This model path must then be specified in the `vbfhinv.yaml` configuration file, [here](https://github.com/alpakpinar/bucoffea/blob/master_UL/bucoffea/config/vbfhinv.yaml#L139-L141). 
 
-The path of the model to load is read, and model is loaded within the VBF H(inv) processor as follows:
+Below, we have a working example of a Convolutional Neural Network (CNN) model, used in the VBF H(inv) processor. The path of the model to load is read, and model is loaded within the VBF H(inv) processor as follows:
 
 ```python
 # Load the model, notice how the directory path is read dynamically
