@@ -53,11 +53,8 @@ With the `mask` array, we can pick events passing the selections and fill histog
 # Will return a filtered array for mjj, containing only the passing events
 df["mjj"][mask]
 
-# Let's fill a mjj histogram for the passing events:
-histogram.fill(
-  mjj=df["mjj"][mask],
-  weight=event_weights[mask],
-)
+# We can negate this array, to get only the FAILING events (if for some reason, we're interested)
+df["mjj"][~mask] 
 ```
 
 Next section will cover how to define these histograms.
