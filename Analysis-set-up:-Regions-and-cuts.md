@@ -60,3 +60,57 @@ histogram.fill(
 )
 ```
 
+Next section will cover how to define these histograms.
+
+### Defining Histograms
+
+Histograms for the VBF H(inv) analysis are defined in the `vbfhinv_accumulator` function, located in `definitions.py` [here](https://github.com/alpakpinar/bucoffea/blob/master_UL/bucoffea/vbfhinv/definitions.py#L20). This function returns a dictionary-based accumulator that maps histogram names to histogram objects. And when the analysis is run, these histograms are filled. Note that if you're trying to fill a histogram that is not specified here, you'll get an error. Let's take a closer look at how the individual histograms are defined. 
+
+First thing to do is to define an axis for the histograms to use:
+```python
+from coffea import hist
+
+# Shortcuts 
+Bin = hist.Bin
+Cat = hist.Cat
+
+# Set up a numerical axis
+mjj_ax = Bin("mjj", r"$M_{jj}$ (GeV)", 150, 0, 7500)
+
+# We can also set up categorical axes
+dataset_ax = Cat("dataset", "Primary dataset")
+```
+
+With those defined, we can go ahead and set up our histograms:
+
+```python
+Hist = hist.Hist
+
+# Mjj histogram with 3 axes:
+# - One categorical axis storing the dataset name
+# - One categorical axis storing the region name
+# - One numerical axis storing the mjj values
+
+# "Counts" refers to the name of the histogram, and will be displayed as y-label
+# if plotting methods for this histogram are used
+h_mjj = Hist("Counts", dataset_ax, region_ax, mjj_ax)
+```
+
+Great! Now that we defined this histogram, we can go ahead and fill it:
+
+```python
+# Let's say this is MET dataset, and we're in signal region ("sr_vbf") 
+h_mjj.fill(
+  dataset="MET_ver1_2017C",
+  region="sr_vbf",
+  mjj=df["mjj"][mask]
+)
+
+# If we miss a field (or add an undefined field), that is an error:
+h_mjj.fill(
+  dataset="MET_ver1_2017C",
+  mjj=df["mjj"][mask]
+)
+# coffea will complain that the value for "region_ax" is missing
+```
+
