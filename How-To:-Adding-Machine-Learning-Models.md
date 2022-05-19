@@ -1,4 +1,4 @@
-This framework currently supports the integration of neural network models, saved as Keras outputs. Such models are dynamically loaded into runtime using `tensorflow-cpu` package, and can be ran together with the analysis to evaluate scores on inputs. This section has the details on how to integrate a Keras-output model to `bucoffea` and run it.
+This framework currently supports the integration of neural network models, saved as Keras outputs. Such models are dynamically loaded into runtime using `tensorflow-cpu` package, and can be ran together with the analysis to evaluate scores on inputs. This section has the details on how to integrate a Keras-output model to `bucoffea` and run it on the intended analysis input.
 
 ## Specifying ML models
 
