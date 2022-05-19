@@ -37,8 +37,6 @@ git clone git@github.com:bu-cms/bucoffea.git
 python -m pip install -e bucoffea
 pip install matplotlib==3.3.4
 pip install mplhep==0.1.14
-# For the ML-related code, install a CPU-only version of Tensorflow 
-pip install tensorflow-cpu==2.6.2
 cd bucoffea
 ```
 
