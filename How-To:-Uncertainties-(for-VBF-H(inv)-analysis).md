@@ -1,0 +1,48 @@
+In general, uncertainties are computed within the analysis processors by doing the following: Update the event weights and/or event selection, to represent the uncertainty source, and compute the impact on the shape of the fitting variable. 
+
+This section is meant to be a guide to how to compute several important sources of uncertainties using `bucoffea`. For the time being, the instructions are limited to the VBF H(inv) analysis.
+
+## Jet Energy Uncertainties
+
+Jet energy uncertainties represent the uncertainties for the jet energy corrections and the smearing factors we apply to the jets. In practice, the uncertainties due to these are computed by varying the jet and MET momenta up and down (due to each uncertainty source), and computing the impact on the shape of the fitting variable.
+
+### Computing Jet Energy Uncertainties
+
+The implementation for jet energy uncertainties are found within `15Apr21_ReReco_UL_JES` branch. So if you're doing this computation, please check out this branch and pull the latest code.
+
+Within this branch, the `vbfhinvProcessor` object is updated so that instead of running over all regions only once (the nominal case), it runs multiple times for each variation. The list of variations are specified [here](https://github.com/alpakpinar/bucoffea/blob/15Apr21_ReReco_UL_JES/bucoffea/vbfhinv/vbfhinvProcessor.py#L143-L149). The code looks like this:
+
+```
+# jerUp and jerDown -> Up/down variations of jet energy resolution (JER)
+# jesTotalUp and jesTotalDown -> Up/down variations of jet energy scale (JES)
+self._variations = [
+            '', # This is the nominal case
+            '_jerUp', 
+            '_jerDown',
+            '_jesTotalUp', 
+            '_jesTotalDown',
+        ]
+```
+Note that the list of variations can be changed in a flexible way, due to this design (e.g. if we want to split the JES uncertainties).
+
+This way, when the VBF H(inv) processor is executed, it will define separate regions for each variation, and will run over all regions. For example, for signal region, the processor will now run over:
+- The nominal signal region
+- The signal region with JER up/down variations
+- The signal region with JES up/down variations
+
+This way, each histogram will have all the variations saved, and they can be used to compute the variations with respect to the nominal case (next section). Once the variations are specified as above, the user can simply run the `vbfhinv` processor as usual, as explained [here](https://github.com/alpakpinar/bucoffea/wiki/Setting-up-and-running-the-code#running-the-analysis).
+
+### Plotting the Jet Energy Uncertainties  
+
+Once the processor is ran and the outputs are merged into one accumulator (see [here](https://github.com/alpakpinar/bucoffea/wiki/Output-file-merging)), a plotting script can be run to plot the uncertainties for a given dataset. This plotting script is located on this path: `plot/studies/vbf_uncertainties/jet_energy` and it is called `plot_jes_variations.py`. It does two things:
+
+- Plots the variations and the ratio of variations to nominal case
+- Saves the ratios in an output ROOT file (to be used later in the fit)
+
+With the merged accumulator ready, the user can simply execute:
+
+```
+# Go to the directory
+cd plot/studies/vbf_uncertainties/
+./plot_jes_variations.py /path/to/the/merged/accumulator
+```
