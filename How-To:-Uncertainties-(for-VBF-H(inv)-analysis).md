@@ -46,3 +46,17 @@ With the merged accumulator ready, the user can simply execute:
 cd plot/studies/vbf_uncertainties/
 ./plot_jes_variations.py /path/to/the/merged/accumulator
 ```
+
+## Other Experimental Uncertainties
+
+Most other experimental uncertainties (including variations in prefire SF, pileup SF etc.) are built in to the VBF H(inv) processor class. All the user needs to do is to configure which uncertainties to run from the configuration files, using the fields [here](https://github.com/alpakpinar/bucoffea/blob/master_UL/bucoffea/config/vbfhinv.yaml#L267-L274). The syntax for each uncertainty looks like this:
+
+```yaml  
+uncertainties:
+  prefire_sf: True
+  btag_sf: True
+  ...
+```
+
+Each flag specifies one of the uncertainty sources, setting a flag `True` will run the uncertainty source, and save the results of up and down variations into the `cnn_score_unc` variable, corresponding to the uncertainties on the score distribution.
+ 
