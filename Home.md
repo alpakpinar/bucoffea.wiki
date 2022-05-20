@@ -1,1 +1,1 @@
-Welcome to the bucoffea wiki!
+Welcome to the bucoffea wiki! Please check out pages in the wiki to set up the code, and run analyses. The latest stable version of the analysis code is in the `master_UL` branch, and please note that the documentation is valid for that branch, unless otherwise noted. 
