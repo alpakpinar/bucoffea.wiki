@@ -58,5 +58,16 @@ uncertainties:
   ...
 ```
 
-Each flag specifies one of the uncertainty sources, setting a flag `True` will run the uncertainty source, and save the results of up and down variations into the `cnn_score_unc` variable, corresponding to the uncertainties on the score distribution.
+Each flag specifies one of the uncertainty sources, setting a flag `True` will run the uncertainty source, and save the results of up and down variations into the `cnn_score_unc` variable, corresponding to the uncertainties on the score distribution. See [here](https://github.com/alpakpinar/bucoffea/blob/master_UL/bucoffea/vbfhinv/vbfhinvProcessor.py#L1068-L1082) for an example implementation in the `vbfhinvProcessor` class.
+
+### Plotting the Uncertainties
+
+Once the merged accumulator with the saved uncertainties are produced, these uncertainties can be plotted via the `plot_uncertainties.py` script, located [here](https://github.com/alpakpinar/bucoffea/blob/master_UL/bucoffea/plot/studies/vbf_uncertainties/scale_factors/plot_uncertainties.py). The usage of this script is simple, it has a `dataset` and an `uncertainties` variable, keeping track of the dataset, and the list of uncertainties to plot, and save into a ROOT file for later use in the fit. The implementation can be found [here](https://github.com/alpakpinar/bucoffea/blob/master_UL/bucoffea/plot/studies/vbf_uncertainties/scale_factors/plot_uncertainties.py#L150-L155).  This script can be executed by pointing it to the merged accumulator input:
+
+```bash
+./plot_uncertainties.py /path/to/the/merged/input/accumulator
+```
+
+This will create plots and ROOT files per uncertainty source (as specified in `uncertainties`), under the `output` directory.
+
  
