@@ -68,6 +68,11 @@ Once the merged accumulator with the saved uncertainties are produced, these unc
 ./plot_uncertainties.py /path/to/the/merged/input/accumulator
 ```
 
-This will create plots and ROOT files per uncertainty source (as specified in `uncertainties`), under the `output` directory.
+This will create plots and ROOT files per uncertainty source (as specified in `uncertainties`), under the `output` directory. Note that by default, this script will plot and save the uncertainties as a function of the CNN score, i.e. it will use the `cnn_score_unc` histogram. If you want to plot the variations as a function of `mjj` instead, you can specify a `-v` (or `--variable`) argument to the script:
+
+```bash
+# Plot and save the uncertainties as a function of mjj
+./plot_uncertainties.py /path/to/the/merged/input/accumulator -v mjj
+```
 
  
