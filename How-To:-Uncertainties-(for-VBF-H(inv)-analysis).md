@@ -75,4 +75,5 @@ This will create plots and ROOT files per uncertainty source (as specified in `u
 ./plot_uncertainties.py /path/to/the/merged/input/accumulator -v mjj
 ```
 
+Note that supported options for `-v` argument are only `mjj` and `cnn_score` at the moment.
  
