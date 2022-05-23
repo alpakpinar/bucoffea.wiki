@@ -12,7 +12,7 @@ The implementation for jet energy uncertainties are found within `15Apr21_ReReco
 
 Within this branch, the `vbfhinvProcessor` object is updated so that instead of running over all regions only once (the nominal case), it runs multiple times for each variation. The list of variations are specified [here](https://github.com/alpakpinar/bucoffea/blob/15Apr21_ReReco_UL_JES/bucoffea/vbfhinv/vbfhinvProcessor.py#L143-L149). The code looks like this:
 
-```
+```python
 # jerUp and jerDown -> Up/down variations of jet energy resolution (JER)
 # jesTotalUp and jesTotalDown -> Up/down variations of jet energy scale (JES)
 self._variations = [
