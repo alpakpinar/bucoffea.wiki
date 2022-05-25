@@ -26,3 +26,25 @@ By default, this script will produce HF noise estimates for both 2017 and 2018, 
 # Or just produce the noise estimate as a function of the CNN score
 ./get_hf_noise_estimate.py /path/to/input/merged/acc --distribution 'cnn_score'
 ```
+
+This will produce stack plots for the HF-enriched control region, and a ROOT file containing the noise templates, to be used further for the stack plotting in the next step.
+
+### Running the Stack Plotting
+Once the ROOT file containing the HF noise estimate is placed under `output/<tag>/hf_estimate`, full stack plots can be produced via `plot_data_mc.py`, as follows:
+
+```bash
+./plot_data_mc.py /path/to/input/merged/acc
+```
+
+This will save stack plots per analysis region and distribution under `output/<tag>`. Similar to the `get_hf_noise_estimate.py` script, the usage can be configured:
+
+```bash
+# Plot only 2017 data, only mjj distribution
+./plot_data_mc.py /path/to/input/merged/acc --years 2017 --distribution mjj
+
+# 1/5th unblinding on data (only will impact signal region)
+./plot_data_mc.py /path/to/input/merged/acc --one-fifth-unblind
+```
+
+For a full set of command line options, please execute `./plot_data_mc.py --help`.
+ 
