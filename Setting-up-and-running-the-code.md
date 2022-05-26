@@ -34,6 +34,11 @@ This package is installable via pip. For most purposes, you will want to check o
 
 ```
 git clone --branch master_UL git@github.com:alpakpinar/bucoffea.git
+
+# Update the pip version (necessary for tensorflow-cpu requirement)
+python -m pip install --upgrade pip
+
+# Install the package
 python -m pip install -e bucoffea
 pip install matplotlib==3.3.4
 pip install mplhep==0.1.14
