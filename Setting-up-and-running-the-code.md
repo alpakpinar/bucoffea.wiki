@@ -33,6 +33,7 @@ export PYTHONPATH=${ENVNAME}/lib/python3.6/site-packages:$PYTHONPATH
 This package is installable via pip. For most purposes, you will want to check out a local copy of the repository and then install from that copy after activating your virtual environment.
 
 ```
+# Check out the main working branch: master_UL
 git clone --branch master_UL git@github.com:alpakpinar/bucoffea.git
 
 # Update the pip version (necessary for tensorflow-cpu requirement)
