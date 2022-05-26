@@ -33,7 +33,7 @@ export PYTHONPATH=${ENVNAME}/lib/python3.6/site-packages:$PYTHONPATH
 This package is installable via pip. For most purposes, you will want to check out a local copy of the repository and then install from that copy after activating your virtual environment.
 
 ```
-git clone git@github.com:bu-cms/bucoffea.git
+git clone --branch master_UL git@github.com:alpakpinar/bucoffea.git
 python -m pip install -e bucoffea
 pip install matplotlib==3.3.4
 pip install mplhep==0.1.14
