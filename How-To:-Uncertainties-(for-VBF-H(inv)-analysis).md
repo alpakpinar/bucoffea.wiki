@@ -77,3 +77,36 @@ This will create plots and ROOT files per uncertainty source (as specified in `u
 
 Note that supported options for `-v` argument are only `mjj` and `cnn_score` at the moment.
  
+## Theory Uncertainties
+
+Theory uncertainties, such as the scale and PDF uncertainties, are also computed within the `vbfhinvProcessor` class (see [here](https://github.com/alpakpinar/bucoffea/blob/master_UL/bucoffea/vbfhinv/vbfhinvProcessor.py#L1143-L1157)). The set of uncertainties and the ROOT histograms containing each variation is stored in `vbfhinv.yaml` file, starting from [here](https://github.com/alpakpinar/bucoffea/blob/master_UL/bucoffea/config/vbfhinv.yaml#L177). The variations of `Z/W` and `Z/gamma` ratios are computed as a function of generator-level boson pt, these variations in weights are applied, and variations in the `mjj` and `cnn_score` distributions are saved.
+
+### Plotting the Theory Uncertainties
+
+The code to plot the theory uncertainties on transfer factors is found [here](https://github.com/alpakpinar/bucoffea/blob/master_UL/bucoffea/plot/studies/vbf_uncertainties/theory/plot_transfer_factors.py). In the `plot_transfer_factors.py` script, the set of transfer factors and the variations to plot are stored in a dictionary:
+
+```python
+# Define the transfer factors to plot
+transfer_factors = {
+        "zvv_over_wlv" : {
+            # The datasets for numerator and denominator
+            "num"   : {"dataset" : "ZNJetsToNuNu_M-50_LHEFilterPtZ-FXFX_2017", "region" : "sr_vbf"},
+            "denom" : {"dataset" : "WJetsToLNu_Pt-FXFX_2017",                  "region" : "sr_vbf"},
+            # List of uncertainties to compute and plot
+            "variations" : [
+                "unc_zoverw_nlo_muf_down",
+                "unc_zoverw_nlo_muf_up",
+                "unc_zoverw_nlo_mur_down",
+                "unc_zoverw_nlo_mur_up",
+                "unc_zoverw_nlo_pdf_down",
+                "unc_zoverw_nlo_pdf_up",
+            ],
+            "ylim" : (1,3),
+        },
+```
+
+This script can be run as follows:
+
+```bash
+./plot_transfer_factors.py /path/to/merged/input/acc 
+```
