@@ -44,6 +44,10 @@ This will save stack plots per analysis region and distribution under `output/<t
 
 # 1/5th unblinding on data (only will impact signal region)
 ./plot_data_mc.py /path/to/input/merged/acc --one-fifth-unblind
+
+# Scale the MC by a constant normalization factor
+# If --mcscale is provided together with --one-fifth-unblind, both scale factors will be applied simultaneously
+./plot_data_mc.py /path/to/input/merged/acc --mcscale 0.7
 ```
 
 For a full set of command line options, please execute `./plot_data_mc.py --help`.
