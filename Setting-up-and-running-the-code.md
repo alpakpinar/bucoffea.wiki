@@ -65,7 +65,10 @@ To get the idea, you run a test job to process some of the SingleMuon data:
 
 ```bash
 # Submits a job to HTCondor, executing VBF H(inv) processor (as "vbfhinv" is specified)
-buexec -j1 vbfhinv submit --dataset 'SingleMuon_2017B'--asynchronous --eventsperjob 5000000 --name "test_submission"
+buexec -j1 vbfhinv submit --dataset 'SingleMuon_2017B' --asynchronous --eventsperjob 5000000 --name "test_submission"
+
+# --dataset argument can also be a regular expression specifying multiple datasets
+buexec -j1 vbfhinv submit --dataset 'MET.*2017.*' --asynchronous --eventsperjob 5000000 --name "test_submission"
 ```
 
 This will submit an HTCondor job running on 1 CPU per node (`-j`), to run over pre-processed data from the EOS area. Files related to job submission, as well as the job output can be found in the `submission/test_submission/` directory. Check it out!
