@@ -60,7 +60,8 @@ The output will be saved in a file named `vbfhinv_${dataset}.coffea` depending o
 
 #### Using large data sets
 
-Currently, HTCondor submission is used to run over large numbers of input files. The submission is implemented in the `execute/buexec` script.
+Currently, HTCondor submission is used to run over large numbers of input files. The submission is implemented in the `execute/buexec` script. Please note that **a valid VOMS proxy is required** for `buexec` command to work, if you don't have one yet, please follow the steps [here](https://twiki.cern.ch/twiki/bin/view/CMSPublic/WorkBookStartingGrid#ObtainingCert) to get a VOMS certificate, and install it on the lxplus machine. 
+
 To get the idea, you run a test job to process some of the SingleMuon data:
 
 ```bash
