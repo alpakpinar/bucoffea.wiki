@@ -41,7 +41,7 @@ python -m pip install --upgrade pip
 
 # Install the package
 python -m pip install -e bucoffea
-pip install matplotlib==3.3.4
+pip install matplotlib==3.2.1
 pip install mplhep==0.1.14
 cd bucoffea
 ```
