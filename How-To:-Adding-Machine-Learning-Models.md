@@ -40,6 +40,15 @@ deepnet:
     - mjj
     - detajj
     - dphijj
+  arch_parameters:
+    n_features: 3
+    n_classes: 2
+    n_nodes: [18,10,5,2]
+    dropout: 0.2
 ```
 
-Namely, two parameters need to be specified, the path to the PyTorch model directory, which **must** contain a `model.pt` file. The second parameter is the list of features that this model is trained on. These features will be selected from analysis input, scaled and pre-processed, and will be fed to the deep neural network model. 
+Namely, three set parameters need to be specified, the path to the PyTorch model directory, which **must** contain a `model_state_dict.pt` file. Due to PyTorch related limitations, the `model_state_dict.pt` file **only** contains a mapping of weights and biases of the trained model, but not the whole model object. A model will be instantiated in runtime, using `arch_parameters` (see below), and this set of weights and biases will be attached to the model instance.
+
+The second parameter is the list of features that this model is trained on. These features will be selected from analysis input, scaled and pre-processed, and will be fed to the deep neural network model. 
+
+The final list of parameters is the architecture of the model (annoying, but necessary to initiate the PyTorch model instance in `bucoffea`). So please make sure that the arch parameters are the same with the model that is being used.
