@@ -35,7 +35,7 @@ PyTorch DNN models can be specified to `bucoffea` framework in a similar fashion
 
 ```yaml
 deepnet:
-  path: models/pytorch/2022-06-11_dense_test
+  path: models/pytorch/2022-06-12_dense
   features:
     - mjj
     - detajj
