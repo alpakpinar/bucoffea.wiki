@@ -56,3 +56,21 @@ Namely, three set parameters need to be specified:
 **Model architecture:** These are the parameters specifying the architecture of the model (annoying, but necessary to initiate the PyTorch model instance in `bucoffea`). So please make sure that the arch parameters are the same with the model that is being used.
 
 Additionally, for the instantiation of the PyTorch model to work, the DNN class definition is included in `helpers/pytorch.py` file [here](https://github.com/alpakpinar/bucoffea/blob/2022-06-12_pytorch/bucoffea/helpers/pytorch.py). This class is a simplification of the original model, which has functions to build the model architecture, and perform a feed-forward. Before evaluation, please make sure to check that the model architecture defined in this class is inline with the evaluated model.
+
+Given the model class definition and the parameters listed above, the workflow to get predictions looks like this:
+
+```python
+# Create an instance of the PyTorch model with the arch parameters specified in .yaml file
+dnn_model = FullyConnectedNN(
+  **dict(cfg.NN_MODELS.DEEPNET.ARCH_PARAMETERS)
+)
+        
+# Load the state dictionary (set of weights + biases) of a previously trained model
+state_dict = load_pytorch_state_dict(cfg.NN_MODELS.DEEPNET.PATH)
+
+# Set the weights and biases for the current model instance
+dnn_model.load_state_dict(state_dict)
+
+# Get the predictions from this model
+df['dnn_score'] = dnn_model.predict(dnn_features.to_numpy())
+```
