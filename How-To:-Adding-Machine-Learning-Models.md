@@ -52,3 +52,5 @@ Namely, three set parameters need to be specified, the path to the PyTorch model
 The second parameter is the list of features that this model is trained on. These features will be selected from analysis input, scaled and pre-processed, and will be fed to the deep neural network model. 
 
 The final list of parameters is the architecture of the model (annoying, but necessary to initiate the PyTorch model instance in `bucoffea`). So please make sure that the arch parameters are the same with the model that is being used.
+
+Additionally, for the instantiation of the PyTorch model to work, the DNN class definition is included in `helpers/pytorch.py` file [here](https://github.com/alpakpinar/bucoffea/blob/2022-06-12_pytorch/bucoffea/helpers/pytorch.py). This class is a simplification of the original model, which has functions to build the model architecture, and perform a feed-forward. Before evaluation, please make sure to check that the model architecture defined in this class is inline with the evaluated model.
