@@ -1,5 +1,3 @@
-**Note:** This documentation is under progress and will be improved soon.
-
 To visualize how the observed data and background predictions look like in an analysis region (possibly together with signal), stack plots are often very useful. These plots will show how much contribution is coming from each background source, and how the overall background prediction compares with data, within statistical uncertainties.
 
 ## Stack Plots for VBF H(inv)
