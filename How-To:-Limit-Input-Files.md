@@ -23,5 +23,38 @@ If we want to instead make the file only for 2017, and do a 1/5th unblinding, we
 
 ### Output Files
 
-To be continued here...
+A few output files will be created by the `limit.py` script, under the `output` directory. 
 
+The most important file is the limit input ROOT file itself, which is named as `legacy_limit_vbf.root`. This file will contain sub-directories, `category_vbf_2017` and `category_vbf_2018`, which includes histograms for years `2017` and `2018` respectively. Note that if you only run one of the years (e.g. `--years 2017`), only that category will be present in the file.
+
+We can explore the file as follows:
+```bash
+root -l legacy_limit_vbf.root
+
+root [1] .ls
+TFile**		legacy_limit_vbf.root	
+ TFile*		legacy_limit_vbf.root	
+  KEY: TDirectoryFile	category_vbf_2017;1	category_vbf_2017
+
+root [2] category_vbf_2017->cd()
+(bool) true
+```
+ 
+In addition to the ROOT file, there will be to text files saved, which contain information about the state of the repository when the command is executed. `INFO.txt` file will store the git hash commit, and the command line arguments given to the `limit.py` script. `dataset_mapping_2017.txt` (and/or `2018`) will store the mappings of dataset names to histogram names in the output ROOT file, so that the user can verify which dataset was used as input for a given histogram.
+
+A sample output from `dataset_mapping_2017.txt` can be looking like this (only dimuon region shown here):
+
+```
+Region: cr_2m_vbf
+
+Dataset name                                     Histogram name
+-----------------------------------------------  ----------------
+DYJetsToLL_Pt_FXFX_2017                          Zmm_qcdzll
+EWKW2Jets_WToLNu_M-50-mg_2017                    Zmm_ewkwjets
+EWKZ2Jets_ZToLL_M-50_withDipoleRecoil-mg_2017    Zmm_ewkzll
+EWKZ2Jets_ZToNuNu_M-50_withDipoleRecoil-mg_2017  Zmm_ewkzjets
+MET_2017                                         Zmm_data
+WJetsToLNu_Pt-FXFX_2017                          Zmm_qcdwjets
+```
+
+And that's it! Now you are ready to copy the limit input ROOT file to the fit framework, and start fitting.
