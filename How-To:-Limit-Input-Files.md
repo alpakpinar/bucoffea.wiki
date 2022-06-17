@@ -58,3 +58,22 @@ WJetsToLNu_Pt-FXFX_2017                          Zmm_qcdwjets
 ```
 
 And that's it! Now you are ready to copy the limit input ROOT file to the fit framework, and start fitting.
+
+**Note:** If you want to scale the MC in specific regions, this is also supported by `limit.py` script. See the sub-section below for how to do that.
+
+### Scaling the MC for the ROOT files
+
+`limit.py` script has an optional `--mcscales` command line argument, that will take a CSV file which has the scales we want to apply per analysis region. If such a file is specified, `limit.py` will scale the MC histograms in the specified regions before saving it to the ROOT file. The CSV file must have the following format:
+
+```
+# Region,scale
+sr_vbf_no_veto_all,0.65 
+cr_1m_vbf,0.65 
+cr_2m_vbf,0.65 
+```
+
+Once the CSV file is there, you can provide it with `--mcscales` argument to the `limit.py` script:
+
+```bash
+./limit.py /path/to/merged/acc/output --channel vbf --years 2017 --mcscales scales.txt
+```
