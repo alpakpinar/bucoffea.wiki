@@ -79,34 +79,37 @@ Note that supported options for `-v` argument are only `mjj` and `cnn_score` at 
  
 ## Theory Uncertainties
 
-Theory uncertainties, such as the scale and PDF uncertainties, are also computed within the `vbfhinvProcessor` class (see [here](https://github.com/alpakpinar/bucoffea/blob/master_UL/bucoffea/vbfhinv/vbfhinvProcessor.py#L1143-L1157)). The set of uncertainties and the ROOT histograms containing each variation is stored in `vbfhinv.yaml` file, starting from [here](https://github.com/alpakpinar/bucoffea/blob/master_UL/bucoffea/config/vbfhinv.yaml#L177). The variations of `Z/W` and `Z/gamma` ratios are computed as a function of generator-level boson pt, these variations in weights are applied, and variations in the `mjj` and `cnn_score` distributions are saved.
+Theory uncertainties, such as the scale and PDF uncertainties, are also computed within the `vbfhinvProcessor` class (see [here](https://github.com/alpakpinar/bucoffea/blob/master_UL/bucoffea/vbfhinv/vbfhinvProcessor.py#L1184-L1202)). The set of uncertainties and the ROOT histograms containing each variation is stored in `vbfhinv.yaml` file, starting from [here](https://github.com/alpakpinar/bucoffea/blob/master_UL/bucoffea/config/vbfhinv.yaml#L177). The variations of `Z(vv)/W(lv)` and `gamma/Z(vv)` ratios are computed as a function of generator-level boson pt, these variations in weights are applied, and variations in the `mjj`, `cnn_score` and `dnn_score` distributions are saved.
+
+### Saving the Theory Uncertainties into a ROOT file
+Given the merged accumulator, after running the VBF H(inv) processor and merging the output `.coffea` files, the theory uncertainties on V+jets transfer factors can be easily saved into a ROOT file. This ROOT file will also be later used in the fit framework, to save the uncertainty shapes to `combine` workspace. To be precise, four uncertainties on the transfer factors are computed here:
+
+- Renormalization scale (`mu_R`)
+- Factorization scale (`mu_F`)
+- PDF uncertainty
+- NLO EWK correction uncertainty
+
+These uncertainties on V+jets transfer factors can be saved by using the `make_wz_uncertainties.py` script, located under `plot/studies/theory_uncertainties`. Just point this script to the location of the merged `.coffea` files, together with a few additional command line arguments, specifying the variable to save the uncertainties as a function of (default is `cnn_score`), and the years to run on (default is to run both 2017 and 2018).
+
+The script can be used as follows:
+```bash
+# Run 2017 only
+./make_wz_uncertainties.py /path/to/merged/acc -v cnn_score -y 2017
+
+# Default is to run for 2017 and 2018 (will fail if you're missing data!)
+./make_wz_uncertainties.py /path/to/merged/acc -v cnn_score
+``` 
+
+At the end, this script should output three ROOT files, with the uncertainties saved in the `vbf_z_w_gjets_theory_unc_ratio_unc.root` file (which will be used in the fit). You can read the next sub-section for plotting the uncertainties on these ratios.
 
 ### Plotting the Theory Uncertainties
 
-The code to plot the theory uncertainties on transfer factors is found [here](https://github.com/alpakpinar/bucoffea/blob/master_UL/bucoffea/plot/studies/vbf_uncertainties/theory/plot_transfer_factors.py). In the `plot_transfer_factors.py` script, the set of transfer factors and the variations to plot are stored in a dictionary:
+Once the ROOT file with the uncertainties is produced from the previous step, plotting them is easy! In the same directory, you can use the `plot_uncertainties.py` script, and point it to the `vbf_z_w_gjets_theory_unc_ratio_unc.root` file produced earlier. Similar to the other script, this takes a `-y` (or `--years`) argument which will specify the years to run on.
 
-```python
-# Define the transfer factors to plot
-transfer_factors = {
-        "zvv_over_wlv" : {
-            # The datasets for numerator and denominator
-            "num"   : {"dataset" : "ZNJetsToNuNu_M-50_LHEFilterPtZ-FXFX_2017", "region" : "sr_vbf"},
-            "denom" : {"dataset" : "WJetsToLNu_Pt-FXFX_2017",                  "region" : "sr_vbf"},
-            # List of uncertainties to compute and plot
-            "variations" : [
-                "unc_zoverw_nlo_muf_down",
-                "unc_zoverw_nlo_muf_up",
-                "unc_zoverw_nlo_mur_down",
-                "unc_zoverw_nlo_mur_up",
-                "unc_zoverw_nlo_pdf_down",
-                "unc_zoverw_nlo_pdf_up",
-            ],
-            "ylim" : (1,3),
-        },
-```
-
-This script can be run as follows:
+The script can be executed as follows:
 
 ```bash
-./plot_transfer_factors.py /path/to/merged/input/acc 
+./plot_uncertainties.py /path/to/root/file
 ```
+
+The script should output the plots of uncertainties as PDF files in the same directory as the ROOT file, under the `plots` sub-directory.
