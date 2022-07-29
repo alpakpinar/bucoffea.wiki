@@ -26,7 +26,7 @@ It is useful to save this script into a "env.sh" to conveniently set up the envi
 source /cvmfs/sft.cern.ch/lcg/views/LCG_95apython3/x86_64-centos7-gcc8-opt/setup.sh
 ENVNAME="bucoffeaenv"
 source ${ENVNAME}/bin/activate
-export PYTHONPATH=${ENVNAME}/lib/python3.6/site-packages:$PYTHONPATH
+export PYTHONPATH=${PWD}/${ENVNAME}/lib/python3.6/site-packages:$PYTHONPATH
 ```
 
 ### Package installation
