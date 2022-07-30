@@ -162,6 +162,7 @@ hist.plot1d(h, ax=ax)
 fig.savefig('plot.pdf')
 ```
 
+### Overlaying Several Plots
 If the user wants to overlay several plots into one figure, that's also easily possible using `plot1d`. The function can be used as follows:
 
 ```python
@@ -173,5 +174,16 @@ hist.plot1d(h, overlay="region", ax=ax)
 ```
 
 For more information about the `plot1d` function, it is recommended to check the documentation page of `coffea` [here](https://coffeateam.github.io/coffea/api/coffea.hist.plot1d.html#coffea.hist.plot1d). 
+
+### Integrating With Regular Expression
+It is also possible to integrate an axis of a histogram using a compiled regular expression (instead of a string that is an exact match). For example, if we want to integrate over **all** datasets that match the regular expression `Data.*2017`, we can do the following:
+
+```python
+import re
+
+# The histogram will include contents of every dataset that matches Data.*2017 regex
+h = h.integrate('dataset', re.compile('Data.*2017'))
+```
+
 
 
