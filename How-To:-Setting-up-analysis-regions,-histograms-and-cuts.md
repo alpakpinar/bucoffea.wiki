@@ -1,3 +1,5 @@
+This section is meant to be a primer for the analysis setup using `bucoffea` framework, and also includes information about interacting with `coffea` histograms. 
+
 Each analysis definition is pretty much constrained the two files. Using the VBF H(inv) as an example, these files are:
 
 - `vbfhinv/definitions.py`: Histogram definitions, analysis regions, and so forth.
@@ -55,7 +57,7 @@ selection.add("cut_4", ...)
 # That cut is not in our region definition
 region = ["cut_1", "cut_2", "cut_3"]
 
-# The 4th cut will be ignored here
+# The 4th cut will not be considered in the mask here
 mask = selection.all(*region)
 ```
 
@@ -122,4 +124,53 @@ h_mjj.fill(
 )
 # coffea will complain that the value for "region_ax" is missing
 ```
+
+### Reading Files & Plotting Histograms
+
+Once the processor is ran, the output `.coffea` file can be loaded into a script and histogram contents can be plotted. If we're dealing with a single `.coffea` file, one can use the `load(filepath)` function, as explained below. 
+
+`coffea` provides useful functions to plot histograms. Once the histograms are set up and filled as explained in the previous sections, a few function calls can be used to plot them. For more detailed information on `coffea` histograms, the users can consult [here](https://coffeateam.github.io/coffea/notebooks/histograms.html).
+
+The general idea when plotting histograms is typically as follows:
+- Obtain the histogram from the file
+- Integrate over the categorical axes (e.g. if you want to look at signal region only)
+- Plot the remaining numerical axis with `plot1d` 
+
+Users can consult the code snippet below for the workflow outlined above:
+
+```python
+from matplotlib import pyplot as plt
+from coffea import hist
+from coffea.util import load
+
+# Get the file
+acc = load('/path/to/file.coffea')
+
+# Get the histogram
+h = acc['histoName']
+
+# Integrate over the categorical axes of the histogram
+# For this example, let's say we have dataset and region axes (typical in our histograms)
+h = h.integrate('dataset', 'datasetName')
+h = h.integrate('region', 'regionName')
+
+# Plot the remaining numerical axis
+fig, ax = plt.subplots()
+hist.plot1d(h, ax=ax)
+
+fig.savefig('plot.pdf')
+```
+
+If the user wants to overlay several plots into one figure, that's also easily possible using `plot1d`. The function can be used as follows:
+
+```python
+# Integrate over the dataset
+h = h.integrate('dataset', 'datasetName')
+
+# Plot different regions together in a single plot
+hist.plot1d(h, overlay="region", ax=ax)
+```
+
+For more information about the `plot1d` function, it is recommended to check the documentation page of `coffea` [here](https://coffeateam.github.io/coffea/api/coffea.hist.plot1d.html#coffea.hist.plot1d). 
+
 
