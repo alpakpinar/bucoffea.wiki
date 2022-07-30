@@ -217,7 +217,7 @@ hist.plot1d(h_denom, ax=ax)
 hist.plotratio(
   h_num,
   h_denom,
-  ax=ax,
+  ax=rax,
   unc="num", # Use the uncertainty from numerator, check out the docs for possible values!
 )
 ```
