@@ -204,6 +204,7 @@ It is a possible use case to divide the figure into two sub-figures (top and bot
 
 ```python
 from bucoffea.plot.util import fig_ratio
+from coffea import hist
 
 # Create the figure with the sub-figures
 fig, ax, rax = fig_ratio()
