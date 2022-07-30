@@ -185,5 +185,39 @@ import re
 h = h.integrate('dataset', re.compile('Data.*2017'))
 ```
 
+### Plotting Ratios
+Using `coffea.hist` module, it is also easy to plot the ratio of two `coffea` histograms. For this, the `plotratio` function (documentation [here](https://coffeateam.github.io/coffea/api/coffea.hist.plotratio.html)) can be used. Following is an example, if we have two `coffea` histograms called `h_num` and `h_denom`:
 
+```python
+from coffea import hist
+
+fig, ax = plt.subplots()
+hist.plotratio(
+  h_num,
+  h_denom,
+  ax=ax,
+  unc="num", # Use the uncertainty from numerator, check out the docs for possible values!
+)
+```
+
+It is a possible use case to divide the figure into two sub-figures (top and bottom), and plot the histograms separately on the top figure, while plotting the ratio of the two on the bottom. This can be achieved by using the `bucoffea` workaround `fig_ratio()`, together with plotting functions from `coffea`:
+
+```python
+from bucoffea.plot.util import fig_ratio
+
+# Create the figure with the sub-figures
+fig, ax, rax = fig_ratio()
+
+# Plot histograms on top
+hist.plot1d(h_num, ax=ax)
+hist.plot1d(h_denom, ax=ax)
+
+# Plot ratio on bottom
+hist.plotratio(
+  h_num,
+  h_denom,
+  ax=ax,
+  unc="num", # Use the uncertainty from numerator, check out the docs for possible values!
+)
+```
 
