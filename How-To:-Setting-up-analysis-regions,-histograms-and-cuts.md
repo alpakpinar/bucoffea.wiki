@@ -104,8 +104,7 @@ Hist = hist.Hist
 # - One categorical axis storing the region name
 # - One numerical axis storing the mjj values
 
-# "Counts" refers to the name of the histogram, and will be displayed as y-label
-# if plotting methods for this histogram are used
+# "Counts" refers to the y-label of the histogram
 h_mjj = Hist("Counts", dataset_ax, region_ax, mjj_ax)
 ```
 
