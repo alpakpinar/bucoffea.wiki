@@ -73,7 +73,7 @@ df["mjj"][mask]
 df["mjj"][~mask] 
 ```
 
-Next section will cover how to define these histograms.
+Next section will cover how to define histograms, so that we can fill those histograms with the events that pass our selection.
 
 ## Defining Histograms
 
