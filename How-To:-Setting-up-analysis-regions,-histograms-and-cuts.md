@@ -7,7 +7,7 @@ Each analysis definition is pretty much constrained the two files. Using the VBF
 
 More details about the analysis setup is explained below.
 
-### Defining Analysis Cuts
+## Defining Analysis Cuts
 
 We use a `coffea.processor.PackedSelection` object to keep track of the selections we use. This object stores the name of the cut, and the mask associated with it (that is, an array of `True` and `False` booleans for each event, specifying whether the event passed the cut or not). A given cut can be added to this object using `selection.add()` method, as described below.
 
@@ -27,9 +27,11 @@ selection.add("mjj", mjj > 200)
 
 Note that in the processor files, the cut values (e.g. `200` here) are read from the configuration files, instead of being hard-coded into the script like that.
 
+**Note:** Please note that the array that is passed as a mask (second argument of `selection.add()` call) must be a 1D array. 
+
 This is all pretty cool and handy, executing the code above will make `PackedSelection` object remember what our cut is. But how do we actually make use of these cuts and define regions?
 
-### Defining Analysis Regions
+## Defining Analysis Regions
 
 A region in each analysis is defined by a list of cuts to be applied (this could be the signal region, or say, dimuon control region). For each region, we get the events passing all the cuts, and save histograms. In order to achieve this in this framework, we define each region by a list of unique cut names. In practice, this is done in the `vbfhinv_regions` function, implemented [here](https://github.com/alpakpinar/bucoffea/blob/master_UL/bucoffea/vbfhinv/definitions.py#L290). We'll give a simpler example below. 
 
@@ -73,7 +75,7 @@ df["mjj"][~mask]
 
 Next section will cover how to define these histograms.
 
-### Defining Histograms
+## Defining Histograms
 
 Histograms for the VBF H(inv) analysis are defined in the `vbfhinv_accumulator` function, located in `definitions.py` [here](https://github.com/alpakpinar/bucoffea/blob/master_UL/bucoffea/vbfhinv/definitions.py#L20). This function returns a dictionary-based accumulator that maps histogram names to histogram objects. And when the analysis is run, these histograms are filled. Note that if you're trying to fill a histogram that is not specified here, you'll get an error. Let's take a closer look at how the individual histograms are defined. 
 
@@ -125,7 +127,7 @@ h_mjj.fill(
 # coffea will complain that the value for "region_ax" is missing
 ```
 
-### Reading Files & Plotting Histograms
+## Reading Files & Plotting Histograms
 
 Once the processor is ran, the output `.coffea` file can be loaded into a script and histogram contents can be plotted. If we're dealing with a single `.coffea` file, one can use the `load(filepath)` function, as explained below. 
 
