@@ -43,6 +43,10 @@ python -m pip install --upgrade pip
 python -m pip install -e bucoffea
 pip install matplotlib==3.2.1
 pip install mplhep==0.1.14
+
+# Update the PyYAML version to >= 6.0
+pip install --upgrade PyYAML
+
 cd bucoffea
 ```
 
