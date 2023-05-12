@@ -42,6 +42,9 @@ This will save stack plots per analysis region and distribution under `output/<t
 
 # 1/5th unblinding on data (only will impact signal region)
 ./plot_data_mc.py /path/to/input/merged/acc --one-fifth-unblind
+
+# Plot only control regions
+./plot_data_mc.py /path/to/input/merged/acc --region 'cr_.*'
 ```
 
 For a full set of command line options, please execute `./plot_data_mc.py --help`.
